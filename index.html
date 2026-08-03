@@ -1,15 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <script src="//libtl.com/sdk.js"
 data-zone="11490033"
 data-sdk="show_11490033"></script>
 
+</head>
+
+<body>
+
+<p id="status">Preparing your download...</p>
+
 <script>
 
 Telegram.WebApp.ready();
 
+Telegram.WebApp.expand();
+
 show_11490033()
 .then(() => {
+
+    document.getElementById("status").innerHTML = "Ad finished";
 
     Telegram.WebApp.sendData("done");
 
@@ -17,6 +33,15 @@ show_11490033()
         Telegram.WebApp.close();
     }, 1000);
 
+})
+.catch((e) => {
+
+    document.getElementById("status").innerHTML =
+    "Ad error: " + e;
+
 });
 
 </script>
+
+</body>
+</html>
