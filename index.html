@@ -1,19 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <script src="//libtl.com/sdk.js"
 data-zone="11490033"
 data-sdk="show_11490033"></script>
-
-<title>Download</title>
-</head>
-
-<body>
 
 <script>
 
@@ -24,11 +13,10 @@ show_11490033()
 
     Telegram.WebApp.sendData("done");
 
-    Telegram.WebApp.close();
+    setTimeout(() => {
+        Telegram.WebApp.close();
+    }, 1000);
 
 });
 
 </script>
-
-</body>
-</html>
